@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consen – Finance & Consulting</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff4d00">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --dark: #111214;
+    --dark2: #181a1e;
+    --white: #ffffff;
+    --off-white: #f5f5f5;
+    --orange: #ff4d00;
+    --orange-light: #ff6b35;
+    --gray: #888;
+    --light-gray: #e5e5e5;
+    --text-body: #444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 72px;
+  }
+  .nav-logo { color: var(--white); font-size: 1.6rem; font-weight: 800; letter-spacing: -1px; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: .95rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-btn {
+    background: var(--orange); color: var(--white);
+    border: none; padding: 10px 26px; border-radius: 30px;
+    font-size: .9rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s;
+  }
+  .nav-btn:hover { background: var(--orange-light); }
+  .nav-btn .arrow-circle {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem;
+  }
+
+  /* ─── HERO ────────────────────────────────────── */
+  #hero {
+    background: var(--dark);
+    min-height: 100vh;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  /* wavy bottom */
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+    background: var(--white);
+    border-radius: 100% 100% 0 0 / 80px 80px 0 0;
+  }
+
+  /* decorative dots grid */
+  .dots-grid {
+    position: absolute;
+    width: 120px; height: 120px;
+    opacity: .18;
+    background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+  }
+  .dots-1 { top: 120px; right: 140px; }
+  .dots-2 { bottom: 100px; left: 40px; }
+
+  /* decorative circles */
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: .12;
+    border: 1.5px solid #fff;
+  }
+  .dc1 { width: 180px; height: 180px; top: 80px; right: 260px; }
+  .dc2 { width: 60px; height: 60px; bottom: 140px; right: 80px; background: #fff; opacity: .05; }
+
+  /* orange blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--orange);
+    filter: blur(0px);
+  }
+  .blob-1 { width: 90px; height: 90px; top: 200px; left: 200px; opacity: .9; }
+  .blob-2 { width: 55px; height: 55px; top: 340px; left: 140px; opacity: .7; }
+
+  .hero-left { max-width: 540px; position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    color: var(--orange);
+    font-size: .85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 4.2rem; line-height: 1.0; font-weight: 800;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .hero-title span { color: var(--orange); }
+
+  .hero-since {
+    color: #bbb; font-size: .95rem; margin-bottom: 22px; font-style: italic;
+  }
+  .hero-since strong { color: var(--orange); font-style: normal; }
+
+  .hero-bullets { list-style: none; margin-bottom: 36px; }
+  .hero-bullets li {
+    color: #ccc; font-size: .92rem; padding: 6px 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-bullets li::before {
+    content: '';
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--orange); flex-shrink: 0;
+  }
+
+  .hero-cta {
+    background: var(--orange); color: var(--white);
+    border: none; padding: 14px 32px; border-radius: 30px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background .2s; text-decoration: none;
+  }
+  .hero-cta:hover { background: var(--orange-light); }
+  .hero-cta .circle-btn {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* hero right: two photos */
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; gap: 16px; align-items: flex-start;
+    padding-top: 20px;
+  }
+  .hero-photo {
+    width: 200px; height: 240px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,.1);
+  }
+  .hero-photo:nth-child(2) {
+    margin-top: 50px;
+    border-radius: 50%;
+    width: 180px; height: 180px;
+  }
+
+  /* play + stats bar */
+  .hero-bottom {
+    position: absolute; bottom: 90px; left: 60px; right: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 2;
+  }
+  .play-btn {
+    display: flex; align-items: center; gap: 14px;
+    background: none; border: none; cursor: pointer; color: #ccc;
+  }
+  .play-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: .8rem;
+    transition: background .2s;
+  }
+  .play-btn:hover .play-circle { background: var(--orange); border-color: var(--orange); }
+
+  /* ─── STATS BAR ───────────────────────────────── */
+  .stats-bar {
+    background: var(--white);
+    padding: 40px 60px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .stats-label {
+    font-size: .85rem; color: var(--gray); margin-bottom: 28px; letter-spacing: 1px;
+  }
+  .stats-grid {
+    display: flex; justify-content: center; gap: 80px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.6rem; font-weight: 800; color: var(--black);
+    display: flex; align-items: flex-end; gap: 2px; justify-content: center;
+  }
+  .stat-num .plus { color: var(--orange); font-size: 1.8rem; margin-left: 2px; }
+  .stat-desc { font-size: .82rem; color: var(--gray); margin-top: 4px; }
+
+  /* ─── SECTION HELPERS ─────────────────────────── */
+  section { position: relative; overflow: hidden; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  /* ─── CEO / ABOUT ─────────────────────────────── */
+  #ceo {
+    background: var(--white);
+    padding: 100px 60px;
+  }
+  .ceo-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .ceo-left {}
+  .section-label {
+    font-size: .82rem; font-weight: 700; color: var(--gray);
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem; font-weight: 800; line-height: 1.1;
+    margin-bottom: 28px;
+  }
+  .section-title span { color: var(--orange); }
+  blockquote {
+    font-size: 1.05rem; font-weight: 700; font-style: italic;
+    color: var(--black); border-left: 4px solid var(--orange);
+    padding-left: 18px; margin-bottom: 20px; line-height: 1.5;
+  }
+  .ceo-body { font-size: .9rem; color: var(--text-body); line-height: 1.8; margin-bottom: 24px; }
+  .ceo-name { font-weight: 700; font-size: .95rem; }
+  .ceo-role { font-size: .82rem; color: var(--gray); }
+  .outline-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 2px solid var(--orange); color: var(--orange);
+    padding: 12px 28px; border-radius: 30px;
+    font-size: .9rem; font-weight: 700; text-decoration: none;
+    margin-top: 20px; transition: background .2s, color .2s;
+  }
+  .outline-btn:hover { background: var(--orange); color: #fff; }
+
+  .ceo-right { position: relative; display: flex; justify-content: center; }
+  .ceo-photo-wrap {
+    width: 320px; height: 380px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    overflow: hidden;
+    position: relative; z-index: 1;
+  }
+  .ceo-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .quote-badge {
+    position: absolute; bottom: 20px; left: -10px; z-index: 2;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: #fff; font-weight: 800;
+  }
+  .orange-blob-right {
+    position: absolute; right: -20px; top: -20px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: var(--orange); opacity: .15; z-index: 0;
+  }
+
+  /* ─── CASE STUDIES ────────────────────────────── */
+  #cases {
+    background: var(--dark);
+    padding: 100px 60px;
+    clip-path: ellipse(110% 100% at 50% 100%);
+    padding-bottom: 140px;
+  }
+  #cases::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 80px;
+    background: var(--white);
+    border-radius: 0 0 100% 100% / 0 0 80px 80px;
+  }
+
+  .cases-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 50px; padding-top: 20px;
+  }
+  .cases-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem; font-weight: 800; color: var(--white); line-height: 1.1;
+  }
+  .cases-title span { color: var(--orange); }
+  .all-btn {
+    background: var(--orange); color: #fff;
+    border: none; padding: 12px 26px; border-radius: 30px;
+    font-size: .88rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s;
+  }
+  .all-btn:hover { background: var(--orange-light); }
+
+  .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .case-card {
+    border-radius: 12px; overflow: hidden;
+    background: #1a1c20; position: relative;
+    transition: transform .3s;
+  }
+  .case-card:hover { transform: translateY(-6px); }
+  .case-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .case-card-body { padding: 20px; }
+  .case-tag {
+    font-size: .75rem; color: var(--orange); font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .case-tag::before { content: '—'; }
+  .case-title-card { color: #fff; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+
+  .cases-dots {
+    display: flex; gap: 8px; justify-content: center; margin-top: 32px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #444; cursor: pointer; }
+  .dot.active { background: var(--orange); }
+
+  /* decorative X marks */
+  .x-marks {
+    position: absolute; left: 40px; bottom: 180px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .x-mark { color: var(--orange); font-size: 1.1rem; font-weight: 900; opacity: .7; }
+  .x-mark:nth-child(2) { color: #fff; }
+
+  /* ─── PROCESS / WHY ───────────────────────────── */
+  #process {
+    background: var(--white);
+    padding: 100px 60px;
+  }
+  .process-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .process-steps {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    position: relative;
+  }
+  /* connecting lines */
+  .process-steps::before {
+    content: '+';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem; color: var(--light-gray); font-weight: 300; z-index: 0;
+  }
+  .step-card {
+    background: #fff;
+    border: 1px solid #eee; border-radius: 14px;
+    padding: 24px 20px;
+    position: relative; z-index: 1;
+    transition: box-shadow .3s, border-color .3s;
+  }
+  .step-card:hover { box-shadow: 0 8px 32px rgba(255,77,0,.1); border-color: var(--orange); }
+  .step-num {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--dark); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .9rem; margin-bottom: 14px;
+  }
+  .step-card.orange .step-num { background: var(--orange); }
+  .step-name { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .step-card.orange .step-name { color: var(--orange); }
+  .step-desc { font-size: .82rem; color: var(--gray); line-height: 1.6; }
+
+  .process-right {}
+  .process-right .section-title { margin-bottom: 16px; }
+  .process-intro {
+    font-size: .82rem; color: var(--gray); margin-bottom: 6px;
+    font-weight: 600; letter-spacing: 1px;
+  }
+  .process-body { font-size: .9rem; color: var(--text-body); line-height: 1.8; margin-bottom: 28px; }
+
+  /* ─── BRANDS ──────────────────────────────────── */
+  #brands {
+    background: var(--white);
+    padding: 50px 60px 60px;
+    text-align: center;
+    border-top: 1px solid #f0f0f0;
+  }
+  .brands-label { font-size: .82rem; color: var(--gray); margin-bottom: 32px; }
+  .brands-row {
+    display: flex; justify-content: center; align-items: center;
+    gap: 60px; flex-wrap: wrap;
+  }
+  .brand-logo {
+    font-size: .85rem; font-weight: 800; color: #999;
+    letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px;
+    transition: color .2s;
+  }
+  .brand-logo:hover { color: var(--orange); }
+  .brand-logo .brand-icon {
+    width: 22px; height: 22px; border-radius: 4px;
+    background: var(--orange); opacity: .3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .6rem; color: #fff;
+  }
+
+  /* ─── COMMUNITY / JOIN ────────────────────────── */
+  #community {
+    background: var(--dark);
+    padding: 100px 60px 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  #community::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 80px;
+    background: var(--white);
+    border-radius: 0 0 100% 100% / 0 0 80px 80px;
+  }
+  .community-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    padding-top: 30px;
+  }
+  .community-left {}
+  .community-left .section-title { color: var(--white); }
+  .community-body { font-size: .9rem; color: #aaa; line-height: 1.8; margin-bottom: 36px; }
+  .skill-bars { display: flex; flex-direction: column; gap: 18px; }
+  .skill-bar-item {}
+  .skill-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: .85rem; color: #ccc; margin-bottom: 8px;
+  }
+  .skill-bar-track {
+    height: 6px; background: #2a2d33; border-radius: 3px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; background: var(--orange); border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .community-right { position: relative; display: flex; justify-content: center; }
+  .community-photo {
+    width: 100%; max-width: 420px;
+    border-radius: 18px; object-fit: cover;
+    position: relative; z-index: 1;
+  }
+
+  /* clock overlay card */
+  .clock-overlay {
+    position: absolute; top: 20px; right: -10px;
+    background: rgba(255,255,255,.08); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px; padding: 14px 18px;
+    z-index: 2; color: #fff;
+    font-size: .8rem;
+  }
+  .clock-time { font-size: 1.4rem; font-weight: 800; }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    background: #0a0b0d;
+    color: #888;
+    padding: 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .85rem;
+  }
+  .footer-logo { color: var(--white); font-size: 1.4rem; font-weight: 800; }
+  .footer-logo span { color: var(--orange); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { color: #666; text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--orange); }
+
+  /* ─── SCROLL ANIMATIONS ───────────────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* responsive tweaks */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    #hero { padding: 100px 24px 80px; flex-direction: column; }
+    .hero-right { justify-content: center; }
+    .hero-bottom { flex-direction: column; gap: 20px; position: relative; bottom: auto; left: auto; right: auto; margin-top: 20px; }
+    .stats-grid { gap: 32px; flex-wrap: wrap; }
+    #ceo, #process, #community { padding: 80px 24px; }
+    .ceo-grid, .process-grid, .community-grid { grid-template-columns: 1fr; gap: 48px; }
+    #cases { padding: 80px 24px 120px; clip-path: none; }
+    .cases-grid { grid-template-columns: 1fr; }
+    #brands { padding: 40px 24px; }
+    .brands-row { gap: 30px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Con<span>sen</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#ceo">About</a></li>
+    <li><a href="#cases">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#community">Contact</a></li>
+  </ul>
+  <button id="install-btn" class="nav-btn" style="display: none; background: var(--dark); border: 2px solid var(--orange);">Install App <span class="arrow-circle">↓</span></button>
+  <button class="nav-btn">Get Started <span class="arrow-circle">›</span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="dots-grid dots-1"></div>
+  <div class="dots-grid dots-2"></div>
+  <div class="deco-circle dc1"></div>
+  <div class="deco-circle dc2"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-left fade-up">
+    <span class="hero-tag">Finance &amp; Consulting</span>
+    <h1 class="hero-title">Unlock Your<br>Business <span>Success</span></h1>
+    <p class="hero-since">We are <strong>Since 2007 to Present</strong> in Sandigo, USA</p>
+    <ul class="hero-bullets">
+      <li>Credibly reinvent sticky partnerships done</li>
+      <li>Distinctively enunciate data superior content</li>
+      <li>Monotonectally foster open source</li>
+    </ul>
+    <a href="#cases" class="hero-cta">
+      Learn More
+      <span class="circle-btn">›</span>
+    </a>
+  </div>
+
+  <div class="hero-right fade-up" style="transition-delay:.2s">
+    <img class="hero-photo"
+      src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400&q=80"
+      alt="Team meeting" />
+    <img class="hero-photo"
+      src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&q=80"
+      alt="Consultants" />
+  </div>
+
+  <div class="hero-bottom">
+    <button class="play-btn">
+      <span class="play-circle">▶</span>
+      <span style="font-size:.85rem">Watch Video</span>
+    </button>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar fade-up">
+  <p class="stats-label">Consen Finished this Achievement in 7 Years</p>
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">1,139</div>
+      <div class="stat-desc">Project Complete</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">19<span class="plus">+</span></div>
+      <div class="stat-desc">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">32<span class="plus">+</span></div>
+      <div class="stat-desc">Team Member</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1,139<span class="plus">+</span></div>
+      <div class="stat-desc">Satisfactions Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- CEO / ABOUT -->
+<section id="ceo">
+  <div class="ceo-grid section-inner">
+    <div class="ceo-left fade-up">
+      <p class="section-label">Our CEO Says</p>
+      <h2 class="section-title">What Say Our CEO, About<br>Consen <span>Customers</span></h2>
+      <blockquote>"We help Our Clients to Renew Their Business Function to Create Brandable Organizations"</blockquote>
+      <p class="ceo-body">Appropriately enhance principle-centered innovation rather than high standards in platforms. Credibly orchestrate functional markets through multidisciplinary services. Uniquely strategize transparent technology and user friendly ideas markets.</p>
+      <p class="ceo-name">— Philip Antrophy</p>
+      <p class="ceo-role">SPO &amp; Founder</p>
+      <a href="#" class="outline-btn">Clients Review <span>›</span></a>
+    </div>
+    <div class="ceo-right fade-up" style="transition-delay:.15s">
+      <div class="orange-blob-right"></div>
+      <div class="ceo-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="CEO" />
+      </div>
+      <div class="quote-badge">"</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="x-marks">
+    <span class="x-mark">✕</span>
+    <span class="x-mark">✕</span>
+    <span class="x-mark">✕</span>
+  </div>
+  <div class="section-inner">
+    <div class="cases-header fade-up">
+      <div>
+        <h2 class="cases-title">We Serve the Best Works<br>View <span>Case Studies</span></h2>
+      </div>
+      <button class="all-btn">All Projects <span>›</span></button>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card fade-up">
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="Strategy" />
+        <div class="case-card-body">
+          <div class="case-tag">Consulting</div>
+          <h3 class="case-title-card">Strategy and Planning Building Idea</h3>
+        </div>
+      </div>
+      <div class="case-card fade-up" style="transition-delay:.1s">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Finance" />
+        <div class="case-card-body">
+          <div class="case-tag">Consulting</div>
+          <h3 class="case-title-card">Corporate Finance for Helpfulness Markets</h3>
+        </div>
+      </div>
+      <div class="case-card fade-up" style="transition-delay:.2s">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Business" />
+        <div class="case-card-body">
+          <div class="case-tag">Consulting</div>
+          <h3 class="case-title-card">Consulting for Business Organizations</h3>
+        </div>
+      </div>
+    </div>
+    <div class="cases-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS / WHY -->
+<section id="process">
+  <div class="process-grid section-inner">
+    <div class="process-steps fade-up">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-name">Idea Generate</div>
+        <div class="step-desc">Appropriately enhance data centered innovation</div>
+      </div>
+      <div class="step-card orange">
+        <div class="step-num" style="background:var(--orange)">2</div>
+        <div class="step-name">System Design</div>
+        <div class="step-desc">Appropriately enhance data centered innovation</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-name">24/7 Support</div>
+        <div class="step-desc">Appropriately enhance data centered innovation</div>
+      </div>
+      <div class="step-card orange">
+        <div class="step-num" style="background:var(--orange)">4</div>
+        <div class="step-name">Sales Generate</div>
+        <div class="step-desc">Appropriately enhance data centered innovation</div>
+      </div>
+    </div>
+
+    <div class="process-right fade-up" style="transition-delay:.15s">
+      <p class="process-intro">For Choose Consen Before know who we are?</p>
+      <h2 class="section-title">The Fastest Way To Achieve<br>Technology <span>Consulting</span></h2>
+      <p class="process-body">Monotonectally brand worldwide value before in seamless process data. Collaboratively initiate strategic expertise after functionalized models. Synergistically synthesize front-end convergence whereas resource base energy. Collaboratively the expedite focused architectures rather than resources.</p>
+      <a href="#" class="hero-cta">More About <span class="circle-btn">›</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <p class="brands-label">More Then 5K+ Brands with work Consen</p>
+  <div class="brands-row">
+    <div class="brand-logo"><span class="brand-icon">T</span> Technology Corp</div>
+    <div class="brand-logo">travel<strong style="color:#e00">WORLD</strong></div>
+    <div class="brand-logo"><span class="brand-icon" style="background:#00aaff">C</span> Connect</div>
+    <div class="brand-logo">ZETRA <span style="color:var(--orange);font-size:1.1rem">Z</span></div>
+    <div class="brand-logo"><span class="brand-icon">T</span> TechVision</div>
+  </div>
+</section>
+
+<!-- COMMUNITY / JOIN -->
+<section id="community">
+  <div class="community-grid section-inner">
+    <div class="community-left fade-up">
+      <h2 class="section-title" style="color:#fff">Join the Community to Learn<br>About our <span>Company</span></h2>
+      <p class="community-body">Continually generate 2.0 communities and client-focused products. In synergize strategic manufactured products whereas levers.</p>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Business Strategy</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Technology Consulting</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="community-right fade-up" style="transition-delay:.15s">
+      <img class="community-photo"
+        src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=700&q=80"
+        alt="Team community" />
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Con<span>sen</span></div>
+  <div class="footer-links">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Blog</a>
+    <a href="#">Contact</a>
+  </div>
+  <div>© 2024 Consen. All rights reserved.</div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Skill bar animation
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.style.width; // trigger
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  const skillSection = document.querySelector('#community');
+  if (skillSection) barObserver.observe(skillSection);
+
+  // Dot carousel hint
+  document.querySelectorAll('.dot').forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    });
+  });
+
+  // PWA Install Logic
+  let deferredPrompt;
+  const installBtn = document.getElementById('install-btn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    // Prevent Chrome 67 and earlier from automatically showing the prompt
+    e.preventDefault();
+    // Stash the event so it can be triggered later.
+    deferredPrompt = e;
+    // Update UI to notify the user they can add to home screen
+    installBtn.style.display = 'flex';
+
+    installBtn.addEventListener('click', () => {
+      // Hide the app provided install promotion
+      installBtn.style.display = 'none';
+      // Show the install prompt
+      deferredPrompt.prompt();
+      // Wait for the user to respond to the prompt
+      deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('User accepted the install prompt');
+        } else {
+          console.log('User dismissed the install prompt');
+        }
+        deferredPrompt = null;
+      });
+    });
+  });
+
+  window.addEventListener('appinstalled', (event) => {
+    console.log('PWA was installed');
+    installBtn.style.display = 'none';
+  });
+
+  // Service Worker Registration
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW registered!', reg))
+        .catch(err => console.log('SW failed!', err));
+    });
+  }
+</script>
+
+</body>
+</html>
